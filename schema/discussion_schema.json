@@ -8,6 +8,12 @@
     "name": { "type": "string" },
     "isOfficial": { "type": "boolean" },
     "isPrivate": { "type": "boolean" },
+    "supportsNestedReplies": { "type": "boolean" },
+    "messageThreadFields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["parentId", "replyToCommentId", "replyToAuthor", "rootThreadId"]
+    },
     "categories": {
       "type": "array",
       "items": {
