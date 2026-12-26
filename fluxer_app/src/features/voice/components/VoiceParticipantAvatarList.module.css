@@ -1,0 +1,36 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+.wrapContainer {
+	--voice-participant-avatar-size: 4rem;
+	--voice-participant-avatar-gap: 0.75rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	align-content: center;
+	justify-content: center;
+	column-gap: 0;
+	row-gap: var(--voice-participant-avatar-gap);
+	width: calc(100% + var(--voice-participant-avatar-gap));
+	max-width: calc(100% + var(--voice-participant-avatar-gap));
+	margin-inline: calc(var(--voice-participant-avatar-gap) / -2);
+	min-height: 0;
+}
+
+.wrapAvatarSlot {
+	width: calc(var(--voice-participant-avatar-size) + var(--voice-participant-avatar-gap));
+	height: var(--voice-participant-avatar-size);
+	flex: 0 0 calc(var(--voice-participant-avatar-size) + var(--voice-participant-avatar-gap));
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding-inline: calc(var(--voice-participant-avatar-gap) / 2);
+	overflow: visible;
+	transform-origin: center;
+}
+
+.wrapAvatar {
+	width: var(--voice-participant-avatar-size);
+	height: var(--voice-participant-avatar-size);
+	flex: 0 0 var(--voice-participant-avatar-size);
+}

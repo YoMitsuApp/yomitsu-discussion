@@ -1,0 +1,301 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+.voiceConnectionContainer {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-2);
+	box-sizing: border-box;
+	height: var(--voice-connection-panel-height);
+	margin: 0;
+	padding: var(--voice-connection-padding-y) var(--voice-connection-padding-x);
+	background-color: transparent;
+	border: none;
+	width: 100%;
+	min-width: 0;
+	flex-shrink: 0;
+	contain: layout size;
+}
+
+.headerRow {
+	display: grid;
+	grid-template-columns: 1.25rem minmax(0, 1fr) 1.5rem 2rem 2rem;
+	align-items: center;
+	column-gap: var(--spacing-1);
+	height: 2.125rem;
+	min-width: 0;
+	flex-shrink: 0;
+}
+
+.voiceConnectionContainerStage .headerRow {
+	grid-template-columns: 1.25rem minmax(0, 1fr) 1.5rem 2rem 2rem 2rem;
+}
+
+.signalSlot {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	align-self: start;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: -0.0625rem;
+	margin-inline-end: 0.125rem;
+}
+
+.textBlock {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	height: 2.125rem;
+}
+
+.statusButton {
+	display: block;
+	height: 1.125rem;
+	max-width: 100%;
+	cursor: pointer;
+	border: none;
+	background: transparent;
+	padding: 0;
+	text-align: start;
+	font-weight: 600;
+	font-size: 0.875rem;
+	line-height: 1.125rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	user-select: none;
+	-webkit-user-select: none;
+	transition: color var(--transition-fast);
+}
+
+.statusConnected {
+	color: var(--status-online);
+}
+
+.statusConnecting {
+	color: var(--status-idle);
+}
+
+.statusFailed {
+	color: var(--status-danger);
+}
+
+.channelSourceLink {
+	display: block;
+	height: 1rem;
+	max-width: 100%;
+	border: none;
+	background: transparent;
+	padding: 0;
+	font-size: 0.75rem;
+	line-height: 1rem;
+	color: var(--text-secondary);
+	text-decoration: none;
+	text-decoration-color: currentColor;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.channelSourceLink:visited,
+.channelSourceLink:active {
+	color: var(--text-secondary);
+}
+
+:global(:where(html.window-focused, html.unfocused-fully-interactive):not(.window-focus-activation-guard))
+	.channelSourceLink:hover {
+	color: var(--text-secondary);
+	text-decoration: underline;
+	text-decoration-color: currentColor;
+}
+
+.lockSlot {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+.lockEncrypted {
+	color: var(--status-online);
+}
+
+.lockUnavailable {
+	color: var(--status-warning);
+}
+
+.panelLockIcon {
+	width: 1rem;
+	height: 1rem;
+}
+
+.controlButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 2rem;
+	width: 2rem;
+	background-color: transparent;
+	color: var(--control-button-normal-text);
+	border: none;
+	border-radius: var(--radius-md);
+	cursor: pointer;
+	position: relative;
+	padding: 0;
+	flex-shrink: 0;
+}
+
+:global(:where(html.window-focused, html.unfocused-fully-interactive):not(.window-focus-activation-guard))
+	.controlButton:hover {
+	background-color: color-mix(in srgb, var(--control-button-normal-text) 10%, transparent);
+	color: var(--control-button-hover-text);
+}
+
+.controlButton.selected {
+	background-color: var(--background-modifier-selected);
+	color: var(--surface-interactive-selected-color);
+}
+
+:global(:where(html.window-focused, html.unfocused-fully-interactive):not(.window-focus-activation-guard))
+	.controlButton.selected:hover {
+	background-color: color-mix(in srgb, var(--text-primary) 12%, transparent);
+	color: var(--surface-interactive-selected-color);
+}
+
+.icon {
+	height: 1.25rem;
+	width: 1.25rem;
+}
+
+.streamingLine {
+	display: block;
+	height: 1rem;
+	padding-inline-start: calc(1.25rem + var(--spacing-1));
+	font-size: 0.75rem;
+	line-height: 1rem;
+	color: var(--text-secondary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.mediaSection {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--spacing-1);
+	height: 2rem;
+	flex-shrink: 0;
+}
+
+.mediaButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 2rem;
+	width: 100%;
+	background-color: color-mix(in srgb, var(--background-modifier-hover) 70%, transparent);
+	color: var(--control-button-normal-text);
+	border: 0.0625rem solid var(--background-modifier-hover);
+	border-radius: var(--radius-md);
+	cursor: pointer;
+	position: relative;
+	padding: 0;
+}
+
+:global(:where(html.window-focused, html.unfocused-fully-interactive):not(.window-focus-activation-guard))
+	.mediaButton:hover:not(:disabled, [aria-disabled='true']),
+.mediaButton[data-context-menu-open='true']:not(:disabled) {
+	background-color: color-mix(in srgb, var(--control-button-normal-text) 10%, transparent);
+	color: var(--control-button-hover-text);
+	border-color: var(--background-modifier-selected);
+}
+
+.mediaButton:disabled,
+.mediaButton[aria-disabled='true'] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.mediaButton.cameraActive,
+.mediaButton.screenShareActive {
+	background-color: color-mix(in srgb, var(--status-online) 15%, transparent);
+	color: var(--status-online);
+	border-color: color-mix(in srgb, var(--status-online) 30%, transparent);
+}
+
+:global(:where(html.window-focused, html.unfocused-fully-interactive):not(.window-focus-activation-guard))
+	.mediaButton.cameraActive:hover:not(:disabled),
+:global(:where(html.window-focused, html.unfocused-fully-interactive):not(.window-focus-activation-guard))
+	.mediaButton.screenShareActive:hover:not(:disabled),
+.mediaButton.cameraActive[data-context-menu-open='true']:not(:disabled),
+.mediaButton.screenShareActive[data-context-menu-open='true']:not(:disabled) {
+	background-color: color-mix(in srgb, var(--status-online) 20%, transparent);
+	color: var(--status-online);
+}
+
+.mediaIcon {
+	height: 1.25rem;
+	width: 1.25rem;
+}
+
+.mediaButtonLabeled {
+	gap: var(--spacing-2);
+	padding: 0 var(--spacing-2);
+	min-width: 0;
+}
+
+.mediaButtonLabeled .mediaIcon {
+	flex: 0 0 auto;
+	height: 1.125rem;
+	width: 1.125rem;
+}
+
+.mediaButtonText {
+	min-width: 0;
+	overflow: hidden;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.popoutStatsSection {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-2);
+	min-width: 0;
+}
+
+.popoutStatsSectionTitle {
+	font-weight: 700;
+	font-size: 0.6875rem;
+	line-height: 0.875rem;
+	color: var(--text-tertiary);
+	letter-spacing: 0;
+}
+
+.nsModalContent {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-4);
+}
+
+.nsOptions {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-4);
+	padding-top: var(--spacing-3);
+	border-top: 0.0625rem solid var(--background-modifier-hover);
+}
+
+.controlSlot {
+	display: contents;
+}
+
+.controlReserved {
+	visibility: hidden;
+}

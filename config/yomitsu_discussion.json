@@ -1,0 +1,17 @@
+{
+  "brand": "YoMiTsu Discussion",
+  "organization": "YoMitsuApp",
+  "upstream": "https://github.com/fluxerapp/fluxer",
+  "license": "AGPL-3.0",
+  "appIntegration": {
+    "repository": "https://github.com/YoMitsuApp/YoMiTsu",
+    "defaultServerName": "YoMiTsu (ヨミツ)",
+    "supportsSelfHostedBridge": true,
+    "schemaPath": "schema/discussion_schema.json",
+    "defaultChannels": {
+      "app": ["commits", "release", "changelog"],
+      "information": ["announcements", "rules", "general", "spoilers", "source-fixes", "bug-reports"],
+      "series": ["primordial-law", "night-without-borders"]
+    }
+  }
+}
