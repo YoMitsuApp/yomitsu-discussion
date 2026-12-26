@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YoMiTsuDiscussionServer",
+  "type": "object",
+  "required": ["id", "name", "isOfficial", "categories"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "isOfficial": { "type": "boolean" },
+    "isPrivate": { "type": "boolean" },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "channels"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "channels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "kind"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "kind": { "enum": ["text", "announcement", "forum", "dm"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
