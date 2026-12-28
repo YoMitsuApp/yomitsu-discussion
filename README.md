@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/YoMitsuApp/.github/main/assets/yomitsu_logo.png" width="96" height="96" alt="YoMiTsu Logo" />
+  <img src="https://raw.githubusercontent.com/YoMitsuApp/.github/main/assets/yomitsu-app-logo.png" width="96" height="96" alt="YoMiTsu Digital Neko App Logo" />
   <h1>yomitsu-discussion</h1>
   <p>Nested-thread community discussion hub &amp; Discord bridge backing <b>YoMiTsu v5.0.8</b>.</p>
   <p>
